@@ -259,4 +259,28 @@ mnaufalmz@cloudshell:~/batch-45/microservices-demo/release (promptopia-444210)$ 
    94  ls
    95  kubectl apply -f kubernetes-manifests.yaml
 
+------------------------------------------------------------------------------------------------
+Day 05   - Advanced K8
+
+  99  gcloud container clusters get-credentials cluster-1 --region us-east4 --project promptopia-444210
+  100  ls
+  101  cd batch-45/
+  102  ls
+  103  vi nginx-deployment.yaml
+  104  kubectl apply -f nginx-deployment.yaml
+  105  kubectl get po
+  106  kubectl describe deployment nginx-deployment
+  107  kubectl expose deployment nginx-deployment --type=LoadBalancer --port=80 --name=nginx-service
+  108  kubectl get svc
+  109  kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+  110  kubectl get apiservices | grep metrics
+  111  kubectl autoscale deployment nginx-deployment --cpu-percent=2 --min=2 --max=5
+  112  kubectl get hpa
+  113  kubectl run -it --rm --image=busybox load-generator -- /bin/sh
+  114  kubectl get po -w
+  115  kubectl delete hpa nginx-deployment
+  116  kubectl delete deployment nginx-deployment
+  117  kubectl delete svc nginx-service
+
+
 
